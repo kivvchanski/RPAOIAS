@@ -1,0 +1,7 @@
+sim/
+*.vcd
+*.vvp
+*.jou
+*.log
+obj_dir/
+.Xil/
