@@ -117,6 +117,7 @@ module AA_FSM(
                         if (DATA_ERR | ~HEX_FLG) begin
                             ADDR     <= ERR_A0_MX;
                             END_ADDR <= ERR_A1_MX;
+                            DATA_CT  <= 3'b000;
                             ST       <= TRES;
                         end else begin
                             ADDR     <= RES_A0;
@@ -133,6 +134,7 @@ module AA_FSM(
                         if (DATA_ERR | ~HEX_FLG) begin
                             ADDR     <= ERR_A0_MX;
                             END_ADDR <= ERR_A1_MX;
+                            DATA_CT  <= 3'b000;     // сброс счётчика символов операнда
                             ST       <= TRES;
                         end else begin
                             DATA_REG <= {DATA_REG[19:0], DC_HEX_DATA};

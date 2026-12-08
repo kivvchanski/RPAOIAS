@@ -185,6 +185,18 @@ module AA_FSM_tb;
         send_word(2'b00, 8'h0A);
         expect_resp("rEsult- FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFA\015\n", 42, "RESULT-3");
 
+        // --- 9. ошибка в середине операнда, затем корректный операнд ---------
+        // Проверяет сброс счётчика символов DATA_CT в ветке ошибки состояния RDT.
+        $display("=== Случай 9: ошибка на 3-м символе, затем операнд 000004 ===");
+        send_word(2'b00, 8'h30);
+        send_word(2'b00, 8'h31);
+        send_word(2'b00, 8'h47);            // 'G' - ошибка в состоянии RDT
+        expect_resp("ERROR:foRmaT dAta\015\n", 19, "MID-OPERAND-ERR");
+        send_str("000004", 6);
+        send_word(2'b00, 8'h0D);
+        send_word(2'b00, 8'h0A);
+        expect_resp("rEsult- FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF6\015\n", 42, "RESULT-4");
+
         if (errors == 0) $display("AA_FSM: ТЕСТ ПРОЙДЕН");
         else             $display("AA_FSM: ТЕСТ ПРОВАЛЕН, ошибок: %0d", errors);
         $finish;
