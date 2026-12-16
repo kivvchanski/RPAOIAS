@@ -134,12 +134,11 @@ module AA_UART_tb;
         end
         fork
             begin
-                @(posedge CLK);
+                @(negedge CLK);
                 TX_DATA_R = 8'h5A;
                 TX_RDY_T  = 1'b1;
-                @(posedge CLK);
-                while (TX_RDY_R !== 1'b1) @(posedge CLK);  // ожидание передачи ODPS
-                @(posedge CLK);
+                @(negedge CLK);
+                while (TX_RDY_R !== 1'b1) @(negedge CLK);  // ожидание передачи ODPS
                 TX_RDY_T = 1'b0;
             end
             recv_frame;

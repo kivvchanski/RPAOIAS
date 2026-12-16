@@ -60,7 +60,7 @@ module AA_UART(
                      TX_TPARB = 3'd4,
                      TX_TSTB1 = 3'd5;
 
-    reg  [2:0]  RXD_SYNC;      // синхронизатор входного сигнала RXD
+    (* ASYNC_REG = "TRUE" *) reg  [2:0]  RXD_SYNC;      // синхронизатор входного сигнала RXD
     reg  [13:0] DIV_CT;        // счётчик делителя частоты
     reg         UART_CE;       // разрешение синхронизации (600 * 16 Гц)
     reg  [3:0]  RX_SAMP_CT;    // счётчик сэмплов приёмника

@@ -20,7 +20,8 @@ module AA_BTN_FLTR(
 
 // Internal signals declaration:
  reg [CNTR_WIDTH - 1:0] FLTR_CNT;
- reg BTN_D, BTN_S1, BTN_S2;
+ (* ASYNC_REG = "TRUE" *) reg BTN_D, BTN_S1;
+ reg BTN_S2;
 //------------------------------------------
 // Main Counter:
  always @ (posedge CLK, posedge RST)

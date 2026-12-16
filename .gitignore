@@ -5,3 +5,4 @@ sim/
 *.log
 obj_dir/
 .Xil/
+build_vivado/
